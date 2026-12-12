@@ -13,9 +13,4 @@ def get_questions(domain, topic, difficulty):
         (df['difficulty'] == difficulty)
     ]
 
-    if filtered_questions.empty:
-        print("No matching questions found.")
-    else:
-        print("Questions found successfully.")
-
     return filtered_questions

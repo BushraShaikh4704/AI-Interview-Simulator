@@ -14,11 +14,21 @@ def questions():
     topic = request.args.get("topic")
     difficulty = request.args.get("difficulty")
 
+    if not domain or not topic or not difficulty:
+        return jsonify({
+            "error": "Please provide domain, topic, and difficulty."
+        }), 400
+
     filtered_questions = get_questions(
         domain,
         topic,
         difficulty
     )
+
+    if filtered_questions.empty:
+        return jsonify({
+            "message": "No matching questions found."
+        }), 404
 
     return jsonify(
         filtered_questions.to_dict(orient="records")
